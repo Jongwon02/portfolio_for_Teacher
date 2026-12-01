@@ -35,7 +35,17 @@ export default function Virtue() {
           <h2 className="mt-3 whitespace-pre-line text-3xl font-extrabold text-ink sm:text-4xl">
             {award.headline} 🏅
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink/70">{award.story}</p>
+          <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-ink/70">
+            {award.story.split('**').map((part, i) =>
+              i % 2 === 1 ? (
+                <strong key={i} className="font-bold text-ink">
+                  {part}
+                </strong>
+              ) : (
+                part
+              ),
+            )}
+          </p>
           <ul className="mt-7 flex flex-wrap gap-2">
             {award.badges.map((b) => (
               <li

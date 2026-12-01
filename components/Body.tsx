@@ -10,7 +10,7 @@ const stats = [
   { emoji: '🏃', value: `${year.totalSessions}회`, label: `${year.year}년 실내 유산소 횟수` },
   { emoji: '⏱️', value: `${Math.floor(year.minutes / 60)}시간`, label: '올해 유산소 운동 시간' },
   { emoji: '🎯', value: `${Math.round(year.minutes / year.totalSessions)}분`, label: '1회 평균 운동 시간' },
-  { emoji: '🔥', value: `${year.longestStreakDays}일`, label: '쉬지 않고 이어 간 최장 연속 운동' },
+  { emoji: '🔥', value: `${year.longestStreakDays}일`, label: '연속 기록' },
 ];
 
 function formatDate(date: string) {
@@ -26,11 +26,12 @@ export default function Body() {
             體 · 튼튼한 몸
           </span>
           <h2 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">
-            {year.year}년, 실내 유산소 {year.totalSessions}회를 해냈습니다 💪
+            교사가 건강해야 아이 또한 건강합니다.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-ink/60">
             아이들 앞에 서는 사람은 먼저 스스로를 돌볼 줄 알아야 합니다.
-            야외 활동을 제외한 올해 실내 유산소 기록 그대로입니다.
+            <br />
+            {year.year}년 러닝머신, 천국의 계단에서의 활동을 정리한 자료입니다.
           </p>
         </Reveal>
 
@@ -48,7 +49,7 @@ export default function Body() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <Reveal>
             <figure className="h-full rounded-3xl bg-white p-7 shadow-card">
               <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2">

@@ -76,7 +76,7 @@ export default function Vision() {
         </div>
 
         <Reveal className="mx-auto mt-10 max-w-3xl text-center">
-          <p className="text-lg font-semibold leading-relaxed text-ink/75">{vision.connection}</p>
+          <p className="whitespace-pre-line text-balance text-lg font-semibold leading-relaxed text-ink/75">{vision.connection}</p>
         </Reveal>
       </div>
     </section>

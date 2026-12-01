@@ -24,6 +24,9 @@ html {
 body {
   @apply bg-white text-ink antialiased;
   font-family: var(--font-sans);
+  /* 한글 단어가 중간에서 잘리지 않고 단어 단위로 줄바꿈되게 합니다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 @layer components {

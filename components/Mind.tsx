@@ -25,6 +25,12 @@ export default function Mind() {
                   <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-600">
                     {project.category}
                   </span>
+                  {project.href && (
+                    <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-white">
+                      <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                      LIVE 데모
+                    </span>
+                  )}
                   <span
                     aria-hidden="true"
                     className="text-6xl drop-shadow-xl transition-transform duration-300 group-hover:scale-110"
@@ -45,6 +51,18 @@ export default function Mind() {
                       </li>
                     ))}
                   </ul>
+                  {project.href ? (
+                    <p className="mt-5 flex items-center justify-between rounded-2xl bg-brand-600 px-4 py-3 text-sm font-bold text-white transition-colors group-hover:bg-brand-700">
+                      <span>클릭하시면 확인 가능합니다</span>
+                      <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="mt-5 rounded-2xl bg-surface px-4 py-3 text-sm font-semibold text-ink/60">
+                      🔒 결과물 링크를 준비하고 있습니다
+                    </p>
+                  )}
                 </div>
               </>
             );
@@ -53,7 +71,13 @@ export default function Mind() {
             return (
               <Reveal key={project.title} delay={index * 0.05}>
                 {project.href ? (
-                  <a href={project.href} target="_blank" rel="noopener noreferrer" className={card}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} 사이트 열기 (새 탭)`}
+                    className={card}
+                  >
                     {body}
                   </a>
                 ) : (
