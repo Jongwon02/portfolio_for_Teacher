@@ -24,6 +24,17 @@ export default function Contact() {
             <h2 className="relative text-3xl font-extrabold text-white sm:text-4xl">
               아이들에게는 즐거운 배움을,<br className="hidden sm:block" /> 선생님에게는 든든한 도구를
             </h2>
+
+            <figure className="relative mx-auto mt-8 w-full max-w-xs sm:max-w-sm">
+              <Image
+                src="/images/teacher-figure.webp"
+                alt="되고 싶은 교사의 모습을 손글씨로 적은 사람 모양 활동지. 가운데에 '아이들의 웃음소리, 언제든지 준비된 교사, 즐길 수 있는 교사'라고 적혀 있습니다."
+                width={700}
+                height={910}
+                sizes="(min-width: 640px) 384px, 320px"
+                className="h-auto w-full drop-shadow-2xl"
+              />
+            </figure>
             <p className="relative mx-auto mt-4 max-w-lg text-white/85">
               {vision.closing}
               <br />

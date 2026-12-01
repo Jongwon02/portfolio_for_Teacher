@@ -72,8 +72,8 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0">
-        <svg viewBox="0 0 1440 80" className="w-full" preserveAspectRatio="none">
+      <div className="absolute inset-x-0 -bottom-px leading-none">
+        <svg viewBox="0 0 1440 80" className="block h-auto w-full" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#ffffff" d="M0,40 C360,90 1080,-10 1440,40 L1440,80 L0,80 Z" />
         </svg>
       </div>

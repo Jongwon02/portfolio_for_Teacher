@@ -34,19 +34,50 @@ export default function Vision() {
         <Reveal className="mt-16 text-center">
           <h3 className="text-2xl font-extrabold text-ink">만들고 싶은 프로그램</h3>
         </Reveal>
-        <div className="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-5xl gap-6 lg:grid-cols-2">
           {vision.goals.map((goal, index) => (
             <Reveal key={goal.title} delay={index * 0.05}>
-              <div className="group h-full rounded-3xl bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-gradient text-2xl shadow-soft transition-transform group-hover:scale-110">
-                  <span aria-hidden="true">{goal.emoji}</span>
+              <article className="group h-full rounded-3xl bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft sm:p-8">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-2xl shadow-soft transition-transform group-hover:scale-110">
+                    <span aria-hidden="true">{goal.emoji}</span>
+                  </div>
+                  <span className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-brand-600">
+                    {goal.tag}
+                  </span>
                 </div>
                 <h4 className="mt-5 text-xl font-bold text-ink">{goal.title}</h4>
-                <p className="mt-2 leading-relaxed text-ink/60">{goal.desc}</p>
-              </div>
+                <p className="mt-2 leading-relaxed text-ink/70">{goal.desc}</p>
+
+                <div className="mt-6 space-y-5 border-t border-ink/10 pt-5 text-[15px] leading-relaxed">
+                  <div>
+                    <h5 className="font-bold text-ink">💡 왜 만들고 싶은가</h5>
+                    <p className="mt-1.5 text-ink/65">{goal.problem}</p>
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-ink">🛠️ 주요 기능</h5>
+                    <ul className="mt-1.5 space-y-1.5 text-ink/65">
+                      {goal.features.map((feature) => (
+                        <li key={feature} className="flex gap-2">
+                          <span aria-hidden="true" className="text-brand-600">•</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-ink">🧭 지향점</h5>
+                    <p className="mt-1.5 text-ink/65">{goal.direction}</p>
+                  </div>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mx-auto mt-10 max-w-3xl text-center">
+          <p className="text-lg font-semibold leading-relaxed text-ink/75">{vision.connection}</p>
+        </Reveal>
       </div>
     </section>
   );
